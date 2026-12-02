@@ -46,7 +46,7 @@
     <header class="bg-white border-b border-softgreen-200 shadow-sm sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <img src="https://lh3.googleusercontent.com/d/15XCcHr5jFCbmHTY8WkcUOXGvJIUB62iH"  alt="Logo SMPN 2 Purwosari" class="h-12 w-auto object-contain">
+                <img src="https://lh3.googleusercontent.com/d/15XCcHr5jFCbmHTY8WkcUOXGvJIUB62iH" alt="Logo SMPN 2 Purwosari" class="h-12 w-auto object-contain">
                 <div>
                     <h1 class="text-lg font-bold text-softgreen-700 leading-tight">SMP NEGERI 2 PURWOSARI</h1>
                     <p class="text-xs text-gray-500">System Assessment & Evaluation CBT</p>
@@ -222,7 +222,7 @@
               <div id="monitorSummary" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 flex-1"></div>
               <button type="button" id="downloadMonitorBtn" onclick="downloadMonitoringCSV()" disabled class="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-40">⬇ Download Nilai (Excel/CSV)</button>
             </div>
-            <div class="mt-3 overflow-x-auto border border-gray-200 rounded-xl"><table class="min-w-full text-xs text-left"><thead class="bg-softgreen-50"><tr><th class="p-3">No.</th><th class="p-3">NIS</th><th class="p-3">Nama Siswa</th><th class="p-3">Nilai</th><th class="p-3">Status</th><th class="p-3">Waktu Kirim</th><th class="p-3">Sumber Tab</th></tr></thead><tbody id="monitorRows"><tr><td colspan="6" class="p-4 text-gray-500">Pilih kelas dan mapel, lalu klik Tampilkan Monitoring.</td></tr></tbody></table></div>
+            <div class="mt-3 overflow-x-auto border border-gray-200 rounded-xl"><table class="min-w-full text-xs text-left"><thead class="bg-softgreen-50"><tr><th class="p-3">No.</th><th class="p-3">NIS</th><th class="p-3">Nama Siswa</th><th class="p-3">Nilai</th><th class="p-3">Status</th><th class="p-3">Waktu Kirim</th><th class="p-3">Sumber Tab</th></tr></thead><tbody id="monitorRows"><tr><td colspan="7" class="p-4 text-gray-500">Pilih kelas dan mapel, lalu klik Tampilkan Monitoring.</td></tr></tbody></table></div>
           </div>
 
         </section>
@@ -268,7 +268,7 @@
         // CLOUDFLARE -> GOOGLE APPS SCRIPT JSONP BRIDGE
         // Membuat google.script.run kompatibel melalui URL Web App /exec.
         // ================================================================
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx85vrYW07UBOXNC4OLu2GWKjfzE0yirXkjNZciGM4rLw5u0u0Hp-RrGYW5giJI55mCNA/exec';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwrXxzYdMmTzesFTJ4bKyyxbJD7_C3ZJ8g6OpCAedwtWoAlaw78ak6LN9wfYNS33SqE/exec';
         function portalJsonp(method, args, success, failure) {
             const callbackName = 'portalCb_' + Date.now() + '_' + Math.floor(Math.random()*1000000);
             const script = document.createElement('script');
@@ -312,168 +312,13 @@
         // Init Lucide Icons
         lucide.createIcons();
 
-        // LOGO HANDLER (Tanam logo langsung menggunakan Base64 terintegrasi)
-        const logoUrl = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/4QBoRXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAAExAAIAAAARAAAATgAAAAAAAABIAAAAAQAAAEgAAAABUGhvdG9zaG9wIDMuMAAQAABwRloAANXNAAC4hQEAAPwA..."; // (disesuaikan dengan base64 penuh logo Anda)
-    
-
-        // DATABASE SISWA (Silakan masukkan data 150 peserta Anda di sini)
-        const studentDatabase = [
-            // Kelas 7A
-
-{ nis: "1138", name: "AFFAN SYAFI'I PUTRA", class: "7A", token: "PAS2026" },
-{ nis: "1139", name: "AQILA DEFANASTASYA", class: "7A", token: "PAS2026" },
-{ nis: "1140", name: "ARUM SEKAR KINASIH", class: "7A", token: "PAS2026" },
-{ nis: "1141", name: "AULIA NUR INSHANI", class: "7A", token: "PAS2026" },
-{ nis: "1142", name: "Ayra aninda subagya", class: "7A", token: "PAS2026" },
-{ nis: "1143", name: "AZAHWA SHABIYYAH HAYU", class: "7A", token: "PAS2026" },
-{ nis: "1144", name: "BELA USWATUN HASANAH", class: "7A", token: "PAS2026" },
-{ nis: "1145", name: "DANENDRA DARMAWAN SUSANTO", class: "7A", token: "PAS2026" },
-{ nis: "1146", name: "EGA ADI TAMA", class: "7A", token: "PAS2026" },
-{ nis: "1147", name: "FRENDI GAVRIEL SYAHPUTRA", class: "7A", token: "PAS2026" },
-{ nis: "1148", name: "GAVIN IVANDER KAYANA", class: "7A", token: "PAS2026" },
-{ nis: "1149", name: "IKA DEWI SETIYANI", class: "7A", token: "PAS2026" },
-{ nis: "1150", name: "ILHAM SALAM SULISTIANTO", class: "7A", token: "PAS2026" },
-{ nis: "1151", name: "MARSELINA RISTIANI", class: "7A", token: "PAS2026" },
-{ nis: "1152", name: "MAULANA ZAKI PRATAMA", class: "7A", token: "PAS2026" },
-{ nis: "1153", name: "NAFISYAH OKTAVIANI", class: "7A", token: "PAS2026" },
-{ nis: "1154", name: "NOVI SRI CAHYANTI", class: "7A", token: "PAS2026" },
-{ nis: "1155", name: "RAHMA ARIYANI NUR HIDAYAH", class: "7A", token: "PAS2026" },
-{ nis: "1156", name: "RIRIN FEBRIYANTI", class: "7A", token: "PAS2026" },
-{ nis: "1157", name: "TRI AGUSTINA", class: "7A", token: "PAS2026" },
-{ nis: "1158", name: "AIRIN ISNAINI AZZIRA", class: "7B", token: "PAS2026" },
-{ nis: "1159", name: "ALFIAN NUR IKHSAN", class: "7B", token: "PAS2026" },
-{ nis: "1160", name: "ALVIRA INDRIYANI", class: "7B", token: "PAS2026" },
-{ nis: "1161", name: "ANDIKA NUR WIJAYA", class: "7B", token: "PAS2026" },
-{ nis: "1162", name: "ANGELINA KHOIRUN SIFA", class: "7B", token: "PAS2026" },
-{ nis: "1163", name: "ANGGUN KUMAIROH", class: "7B", token: "PAS2026" },
-{ nis: "1164", name: "AZKIA ALFATUNNISA", class: "7B", token: "PAS2026" },
-{ nis: "1165", name: "DENTA ADYNATA", class: "7B", token: "PAS2026" },
-{ nis: "1166", name: "DHEA AZZARINT KUSUMA PUTRI", class: "7B", token: "PAS2026" },
-{ nis: "1167", name: "FATIMAH ADELIA LAILLI", class: "7B", token: "PAS2026" },
-{ nis: "1168", name: "IMAN NURFERYANSAH", class: "7B", token: "PAS2026" },
-{ nis: "1169", name: "LUTVIANA DWI RAMADHANI", class: "7B", token: "PAS2026" },
-{ nis: "1170", name: "MUHAMMAD ARIEL AL HUDA", class: "7B", token: "PAS2026" },
-{ nis: "1171", name: "NISRINA HUSNA QOIRUNADA", class: "7B", token: "PAS2026" },
-{ nis: "1172", name: "OKA DWI SAPUTRA", class: "7B", token: "PAS2026" },
-{ nis: "1173", name: "OVVI MUHAMMAD ADISTY", class: "7B", token: "PAS2026" },
-{ nis: "1174", name: "RADITYA BAGAS PRABOWO", class: "7B", token: "PAS2026" },
-{ nis: "1175", name: "RAISHA AQILA ADWA", class: "7B", token: "PAS2026" },
-{ nis: "1176", name: "RAYSA FEBRYANI", class: "7B", token: "PAS2026" },
-{ nis: "1177", name: "VIVI KINANTI ASMARA", class: "7B", token: "PAS2026" },
-{ nis: "1087", name: "Adsel Yodha Pudhiastowo", class: "8A", token: "PAS2026" },
-{ nis: "1088", name: "Afnan Taufikurohman", class: "8A", token: "PAS2026" },
-{ nis: "1089", name: "Alicha Anggit Dyah Rengganis", class: "8A", token: "PAS2026" },
-{ nis: "1090", name: "Andhika Ferdy Saputra", class: "8A", token: "PAS2026" },
-{ nis: "1091", name: "Ari Aji Putra Purnama", class: "8A", token: "PAS2026" },
-{ nis: "1092", name: "Cahaya Dwika Damayanti", class: "8A", token: "PAS2026" },
-{ nis: "1093", name: "Dwi Ratna", class: "8A", token: "PAS2026" },
-{ nis: "1094", name: "Fajar Dwi Pangestu", class: "8A", token: "PAS2026" },
-{ nis: "1095", name: "Fathiya Aulia", class: "8A", token: "PAS2026" },
-{ nis: "1096", name: "Galang Okky Saputra", class: "8A", token: "PAS2026" },
-{ nis: "1097", name: "Maikarani Sifia", class: "8A", token: "PAS2026" },
-{ nis: "1098", name: "Meisya Nirmala Sari", class: "8A", token: "PAS2026" },
-{ nis: "1099", name: "Mohammad Nova Febriansyah", class: "8A", token: "PAS2026" },
-{ nis: "1100", name: "Muhammad Dzacky El Harasy", class: "8A", token: "PAS2026" },
-{ nis: "1101", name: "Muhammad Fakhri Allam", class: "8A", token: "PAS2026" },
-{ nis: "1102", name: "Nanda Dwi Prasetyo", class: "8A", token: "PAS2026" },
-{ nis: "1103", name: "Nayla Fauziah Haryadi", class: "8A", token: "PAS2026" },
-{ nis: "1104", name: "Nino Florentino", class: "8A", token: "PAS2026" },
-{ nis: "1105", name: "Raffi Nur Al Rasyid", class: "8A", token: "PAS2026" },
-{ nis: "1106", name: "Ramadhan Hendru Arka Septano", class: "8A", token: "PAS2026" },
-{ nis: "1107", name: "Sesa Dwi Ristiana", class: "8A", token: "PAS2026" },
-{ nis: "1108", name: "Silvi Anindya Putri", class: "8A", token: "PAS2026" },
-{ nis: "1109", name: "Vita Qusnul Fatimah", class: "8A", token: "PAS2026" },
-{ nis: "1110", name: "Wahyu Yoga Pangayun", class: "8A", token: "PAS2026" },
-{ nis: "1111", name: "Wisnu Pamungkas", class: "8A", token: "PAS2026" },
-{ nis: "1112", name: "Zuan Iman Nuriel", class: "8A", token: "PAS2026" },
-{ nis: "1113", name: "Afif Khalaf Faith", class: "8B", token: "PAS2026" },
-{ nis: "1114", name: "Alvita Gita Resti", class: "8B", token: "PAS2026" },
-{ nis: "1115", name: "Amanda Azzahidin Fadli", class: "8B", token: "PAS2026" },
-{ nis: "1116", name: "Amellya Fitri Wahyuni", class: "8B", token: "PAS2026" },
-{ nis: "1117", name: "Armeta Dwi Mayasari", class: "8B", token: "PAS2026" },
-{ nis: "1118", name: "Azzalifa Diandra Putry", class: "8B", token: "PAS2026" },
-{ nis: "1119", name: "Daffa Akbar Firmansyah", class: "8B", token: "PAS2026" },
-{ nis: "1120", name: "Dicky Saputra", class: "8B", token: "PAS2026" },
-{ nis: "1121", name: "Dino Bagas Saputra", class: "8B", token: "PAS2026" },
-{ nis: "1122", name: "Gheisha Nova Azzahra", class: "8B", token: "PAS2026" },
-{ nis: "1123", name: "Husnah Nurin Irdina", class: "8B", token: "PAS2026" },
-{ nis: "1124", name: "Ibnu Al Jauzi", class: "8B", token: "PAS2026" },
-{ nis: "1125", name: "Janitra Febryana", class: "8B", token: "PAS2026" },
-{ nis: "1126", name: "Kelfin", class: "8B", token: "PAS2026" },
-{ nis: "1127", name: "Labib Apriyanto Nugroho", class: "8B", token: "PAS2026" },
-{ nis: "1128", name: "Marsha Aulya", class: "8B", token: "PAS2026" },
-{ nis: "1129", name: "Muhamad Dewanda Aditya Tama", class: "8B", token: "PAS2026" },
-{ nis: "1130", name: "Muhammad Rafka", class: "8B", token: "PAS2026" },
-{ nis: "1131", name: "Muhammad Teguh Pratama", class: "8B", token: "PAS2026" },
-{ nis: "1132", name: "Rendi Setiawan", class: "8B", token: "PAS2026" },
-{ nis: "1133", name: "Selvilia Nur Alifah", class: "8B", token: "PAS2026" },
-{ nis: "1134", name: "Siti Hardiyanti", class: "8B", token: "PAS2026" },
-{ nis: "1135", name: "Supratman", class: "8B", token: "PAS2026" },
-{ nis: "1136", name: "Yanuar Nizam Harmita", class: "8B", token: "PAS2026" },
-{ nis: "1137", name: "Yusdhajati Yudistira", class: "8B", token: "PAS2026" },
-{ nis: "1178", name: "Aulia Septiana", class: "8B", token: "PAS2026" },
-{ nis: "1037", name: "Adinda Sona Ayuningtyas", class: "9A", token: "PAS2026" },
-{ nis: "1038", name: "Aisyah Apriyani", class: "9A", token: "PAS2026" },
-{ nis: "1039", name: "Andhika Putra Riyatno", class: "9A", token: "PAS2026" },
-{ nis: "1040", name: "Andri Dwi Setiawan", class: "9A", token: "PAS2026" },
-{ nis: "1041", name: "Arkaan Nur Arifin", class: "9A", token: "PAS2026" },
-{ nis: "1042", name: "Aseptyan Dwi Utama", class: "9A", token: "PAS2026" },
-{ nis: "1044", name: "Azis Hanafi Putra", class: "9A", token: "PAS2026" },
-{ nis: "1045", name: "Elvan Rizki Antoni", class: "9A", token: "PAS2026" },
-{ nis: "1046", name: "Faiz Nur Hidayah", class: "9A", token: "PAS2026" },
-{ nis: "1047", name: "Ilham Enda Pratama", class: "9A", token: "PAS2026" },
-{ nis: "1048", name: "Kheisa Firyal Devata", class: "9A", token: "PAS2026" },
-{ nis: "1049", name: "Maya Puspita Sari", class: "9A", token: "PAS2026" },
-{ nis: "1050", name: "Muhammad Afif Abidin", class: "9A", token: "PAS2026" },
-{ nis: "1051", name: "Muhammad Dawai Alfa'al", class: "9A", token: "PAS2026" },
-{ nis: "1052", name: "Pudhiastiwi", class: "9A", token: "PAS2026" },
-{ nis: "1053", name: "Raehan Septiansyah Saputra", class: "9A", token: "PAS2026" },
-{ nis: "1054", name: "Rafa Surya Firmansyah", class: "9A", token: "PAS2026" },
-{ nis: "1055", name: "Safarudin Hamid", class: "9A", token: "PAS2026" },
-{ nis: "1056", name: "Salman Ibnu Febriyanto", class: "9A", token: "PAS2026" },
-{ nis: "1057", name: "Tiara Qoirunnisa", class: "9A", token: "PAS2026" },
-{ nis: "1058", name: "Tito Dwi Febriansyah Putra", class: "9A", token: "PAS2026" },
-{ nis: "1059", name: "Tyas Hendriansah", class: "9A", token: "PAS2026" },
-{ nis: "1060", name: "Vitri Nuraisya", class: "9A", token: "PAS2026" },
-{ nis: "1061", name: "Yanuar Ibam Abyansyah", class: "9A", token: "PAS2026" },
-{ nis: "1062", name: "Zekha Annastasya Anesta", class: "9A", token: "PAS2026" },
-{ nis: "1028", name: "Nova Saputra", class: "9B", token: "PAS2026" },
-{ nis: "1034", name: "Tores Muhammad Saputra", class: "9B", token: "PAS2026" },
-{ nis: "1063", name: "Adam Hudayfa Sakia", class: "9B", token: "PAS2026" },
-{ nis: "1064", name: "Aisyah Fitria Ramadhani", class: "9B", token: "PAS2026" },
-{ nis: "1065", name: "Alfarisi Dersa Ardinata", class: "9B", token: "PAS2026" },
-{ nis: "1066", name: "Ardana Dwi Ramadani", class: "9B", token: "PAS2026" },
-{ nis: "1067", name: "Aziza Husna Lutfiana", class: "9B", token: "PAS2026" },
-{ nis: "1068", name: "Danang Suryono", class: "9B", token: "PAS2026" },
-{ nis: "1069", name: "Denny Ragil Saputro", class: "9B", token: "PAS2026" },
-{ nis: "1070", name: "Devan Meilanno Catur Saputra", class: "9B", token: "PAS2026" },
-{ nis: "1071", name: "Dewi Anggraeeni", class: "9B", token: "PAS2026" },
-{ nis: "1072", name: "Dzaky Abrisam Kurniawan", class: "9B", token: "PAS2026" },
-{ nis: "1073", name: "Edho Apriyanto", class: "9B", token: "PAS2026" },
-{ nis: "1074", name: "Fathan Jaian Mahesa", class: "9B", token: "PAS2026" },
-{ nis: "1075", name: "Hady Nur Septyan", class: "9B", token: "PAS2026" },
-{ nis: "1076", name: "Ibnu Fauzan", class: "9B", token: "PAS2026" },
-{ nis: "1077", name: "Isnain Salfa Mareta", class: "9B", token: "PAS2026" },
-{ nis: "1078", name: "Keinzo Agung Priya Atmadja", class: "9B", token: "PAS2026" },
-{ nis: "1079", name: "Laila Nur Inda Larasati", class: "9B", token: "PAS2026" },
-{ nis: "1080", name: "Nada Khaira Septiani", class: "9B", token: "PAS2026" },
-{ nis: "1081", name: "Naufal Khalil Prasetia", class: "9B", token: "PAS2026" },
-{ nis: "1082", name: "Putro Baskoro", class: "9B", token: "PAS2026" },
-{ nis: "1083", name: "Qhiera Dwi Ardiyanti", class: "9B", token: "PAS2026" },
-{ nis: "1084", name: "Qhoiril Nino Surya Pradipta", class: "9B", token: "PAS2026" },
-{ nis: "1085", name: "Rizky Maulana Putra", class: "9B", token: "PAS2026" },
-{ nis: "1086", name: "Shintara Dwi Nur Rahmawati", class: "9B", token: "PAS2026" },
-        ];
-
-        // DAFTAR MAPEL DAN LINK UJIAN PER TINGKAT KELAS
-        // Ganti URL kosong dengan tautan Google Form yang sebenarnya.
-        // Tautan matematika dan Bahasa Indonesia yang bertuliskan EXAMPLE juga wajib diganti.
+        // DAFTAR MAPEL DAN LINK UJIAN PER TINGKAT KELAS (Cadangan jika offline)
         const formLinks = {
             "7": [
-                { id: "indo", title: "Bahasa Indonesia", url: "https://docs.google.com/forms/d/e/1FAIpQLSc_EXAMPLE_7_BINDO/viewform?embedded=true" },
+                { id: "indo", title: "Bahasa Indonesia", url: "" },
                 { id: "ips", title: "IPS", url: "" },
                 { id: "pjok", title: "PJOK", url: "" },
-                { id: "matematika", title: "Matematika", url: "https://docs.google.com/forms/d/e/1FAIpQLSc_EXAMPLE_7_MATH/viewform?embedded=true" },
+                { id: "matematika", title: "Matematika", url: "" },
                 { id: "agama", title: "Pendidikan Agama", url: "" },
                 { id: "inggris", title: "Bahasa Inggris", url: "" },
                 { id: "jawa", title: "Bahasa Jawa", url: "" },
@@ -483,10 +328,10 @@
                 { id: "informatika", title: "Informatika", url: "" }
             ],
             "8": [
-                { id: "indo", title: "Bahasa Indonesia", url: "https://docs.google.com/forms/d/e/1FAIpQLSc_EXAMPLE_8_BINDO/viewform?embedded=true" },
+                { id: "indo", title: "Bahasa Indonesia", url: "" },
                 { id: "ips", title: "IPS", url: "" },
                 { id: "pjok", title: "PJOK", url: "" },
-                { id: "matematika", title: "Matematika", url: "https://docs.google.com/forms/d/e/1FAIpQLSc_EXAMPLE_8_MATH/viewform?embedded=true" },
+                { id: "matematika", title: "Matematika", url: "" },
                 { id: "agama", title: "Pendidikan Agama", url: "" },
                 { id: "inggris", title: "Bahasa Inggris", url: "" },
                 { id: "jawa", title: "Bahasa Jawa", url: "" },
@@ -510,33 +355,7 @@
             ]
         };
 
-        // JADWAL UJIAN: tanggal dan jam lokal Indonesia (WIB).
-        // Link hanya aktif pada rentang waktu sesi yang ditentukan.
-        const examScheduleByDate = {
-            "2026-10-18": [
-                { id: "indo", start: "07:30", end: "23:00", session: 1 },
-                { id: "ips", start: "09:30", end: "23:00", session: 2 },
-                { id: "pjok", start: "11:30", end: "23:00", session: 3 }
-            ],
-            "2026-10-06": [
-                { id: "matematika", start: "07:30", end: "09:00", session: 1 },
-                { id: "agama", start: "09:30", end: "11:00", session: 2 }
-            ],
-            "2026-10-07": [
-                { id: "inggris", start: "07:30", end: "09:00", session: 1 },
-                { id: "jawa", start: "09:30", end: "11:00", session: 2 }
-            ],
-            "2026-10-22": [
-                { id: "ipa", start: "07:30", end: "23:59", session: 1 },
-                { id: "seni", start: "09:30", end: "11:00", session: 2 }
-            ],
-            "2026-10-10": [
-                { id: "pkn", start: "07:30", end: "23:59", session: 1 },
-                { id: "informatika", start: "09:30", end: "11:00", session: 2 }
-            ]
-        };
-
-        // Jadwal tidak berulang otomatis. Tambahkan tanggal baru pada examScheduleByDate.
+        const examScheduleByDate = {};
         const examScheduleByDay = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
 
         // GLOBAL STATE
@@ -547,6 +366,7 @@
         let sharedSchedules = [];
         let adminSessionKey = "";
         let backendAvailable = false;
+        let lastBlurTime = 0;
 
         // Ambil jadwal bersama dari Google Sheets (Apps Script Web App).
         function loadSharedSchedules(callback) {
@@ -564,7 +384,7 @@
             const errorDiv = document.getElementById('loginError');
             if (nis.toUpperCase() === 'ADMIN') {
                 if (typeof google === "undefined" || !google.script || !google.script.run) {
-                    errorDiv.textContent = "Portal Admin harus dibuka dari URL Web App Google Apps Script (/exec).";
+                    errorDiv.textContent = "Koneksi ke server Google Apps Script tidak tersedia.";
                     errorDiv.classList.remove('hidden'); return;
                 }
                 const btn = document.querySelector('#loginForm button[type="submit"]');
@@ -582,26 +402,37 @@
                     } else { errorDiv.textContent = (result && result.message) || "NIS admin atau token salah."; errorDiv.classList.remove('hidden'); }
                 }).withFailureHandler(err => {
                     btn.disabled = false; btn.classList.remove('opacity-60');
-                    errorDiv.textContent = "Gagal menghubungi server. Pastikan Web App sudah di-deploy ulang."; errorDiv.classList.remove('hidden');
+                    errorDiv.textContent = (err && err.message) || "Gagal menghubungi server. Pastikan Web App sudah di-deploy ulang."; errorDiv.classList.remove('hidden');
                 }).adminLogin(nis, token);
                 return;
             }
-            const student = studentDatabase.find(s => s.nis === nis && s.token === token);
-            if (student) {
-                currentStudent = student; errorDiv.classList.add('hidden');
-                document.getElementById('studentNameDisplay').textContent = student.name;
-                document.getElementById('studentClassDisplay').textContent = `Kelas ${student.class} | NIS: ${student.nis}`;
-                document.getElementById('userInfoHeader').classList.remove('hidden');
-                document.getElementById('loginSection').classList.add('hidden');
-                document.getElementById('dashboardSection').classList.remove('hidden');
-                loadSharedSchedules(() => renderMapelList());
-            } else {
-                errorDiv.textContent = "NIS atau Token salah! Periksa kembali data Anda.";
-                errorDiv.classList.remove('hidden');
+            if (typeof google === "undefined" || !google.script || !google.script.run) {
+                errorDiv.textContent = "Koneksi ke database pusat tidak tersedia. Muat ulang portal atau hubungi admin.";
+                errorDiv.classList.remove('hidden'); return;
             }
+            const btn = document.querySelector('#loginForm button[type="submit"]');
+            btn.disabled = true; btn.classList.add('opacity-60');
+            google.script.run.withSuccessHandler(result => {
+                btn.disabled = false; btn.classList.remove('opacity-60');
+                if (result && result.ok && result.student) {
+                    currentStudent = result.student; errorDiv.classList.add('hidden');
+                    document.getElementById('studentNameDisplay').textContent = currentStudent.name;
+                    document.getElementById('studentClassDisplay').textContent = `Kelas ${currentStudent.class} | NIS: ${currentStudent.nis}`;
+                    document.getElementById('userInfoHeader').classList.remove('hidden');
+                    document.getElementById('loginSection').classList.add('hidden');
+                    document.getElementById('dashboardSection').classList.remove('hidden');
+                    loadSharedSchedules(() => renderMapelList());
+                } else {
+                    errorDiv.textContent = (result && result.message) || "NIS atau Token salah, atau akun tidak aktif.";
+                    errorDiv.classList.remove('hidden');
+                }
+            }).withFailureHandler(err => {
+                btn.disabled = false; btn.classList.remove('opacity-60');
+                errorDiv.textContent = (err && err.message) || "Gagal memeriksa data siswa pada database pusat.";
+                errorDiv.classList.remove('hidden');
+            }).studentLogin(nis, token);
         }
 
-        // Waktu sistem perangkat harus mengikuti waktu lokal Indonesia (WIB).
         function getLocalDateKey(date = new Date()) {
             return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
         }
@@ -657,9 +488,9 @@
                 card.innerHTML = `
                     <div>
                         <span class="bg-softgreen-200 text-softgreen-800 text-[10px] px-2 py-0.5 rounded-full font-bold">Sesi ${mapel.session}</span>
-                        <h3 class="font-bold text-gray-800 text-base mt-2">${mapel.title}</h3>
-                        <p class="text-xs text-gray-500 mt-1">Kelas ${currentStudent.class}</p>
-                        <p class="text-xs text-gray-600 mt-2">Jadwal: ${mapel.start}–${mapel.end} WIB</p>
+                        <h3 class="font-bold text-gray-800 text-base mt-2">${escapeHtml(mapel.title)}</h3>
+                        <p class="text-xs text-gray-500 mt-1">Kelas ${escapeHtml(currentStudent.class)}</p>
+                        <p class="text-xs text-gray-600 mt-2">Jadwal: ${escapeHtml(mapel.start)}–${escapeHtml(mapel.end)} WIB</p>
                         <p class="text-xs ${status.state === 'active' ? 'text-green-700' : 'text-amber-700'} mt-2" data-status>${hasUrl ? status.label : 'Tautan Google Form belum diisi'}</p>
                     </div>
                     <button type="button" data-start-button ${canStart ? '' : 'disabled'}
@@ -673,7 +504,6 @@
             });
             lucide.createIcons();
         }
-
 
         const MATRIX_SUBJECTS = [
           ['indo','Bahasa Indonesia'],['ips','IPS'],['pjok','PJOK'],['matematika','Matematika'],['agama','Pendidikan Agama'],['inggris','Bahasa Inggris'],['jawa','Bahasa Jawa'],['ipa','IPA'],['pky','Prakarya'],['pkn','PKn'],['informatika','Informatika']
@@ -749,7 +579,7 @@
             }
         }, 1000);
 
-        // START EXAM: validasi ulang waktu sebelum membuka form.
+        // START EXAM
         function startExam(url, title, schedule) {
             if (!schedule || getExamStatus(schedule).state !== 'active' || !url || url.includes('EXAMPLE')) {
                 renderMapelList();
@@ -776,89 +606,53 @@
         }
 
         // ==========================================
-// 1. VARIABEL UTAMA
-// ==========================================
+        // SISTEM PENGAMAN ANTI-CURANG
+        // ==========================================
+        function triggerViolation() {
+            if (!isExamActive) return;
+            
+            let now = new Date().getTime();
+            if (now - lastBlurTime < 1000) return;
+            lastBlurTime = now;
 
+            violationCount++;
+            
+            let warnCountEl = document.getElementById('warnCount');
+            let modalWarnEl = document.getElementById('modalWarnCount');
+            if (warnCountEl) warnCountEl.textContent = violationCount;
+            if (modalWarnEl) modalWarnEl.textContent = violationCount;
 
-let lastBlurTime = 0;
-
-// ==========================================
-// 2. FUNGSI LOGIN & NAVIGASI (Pastikan ini ada)
-// ==========================================
-function login() {
-    let user = document.getElementById('username').value.trim();
-    let pass = document.getElementById('password').value.trim();
-    let statusDiv = document.getElementById('loginStatus');
-
-    if (!user || !pass) {
-        statusDiv.textContent = "Username dan Password tidak boleh kosong!";
-        return;
-    }
-
-    statusDiv.textContent = "Memproses login...";
-    
-    // Simulasikan atau proses login Anda di sini
-    // Contoh: Beralih ke halaman dashboard/ujian setelah sukses
-    setTimeout(() => {
-        document.getElementById('loginView').classList.add('hidden');
-        document.getElementById('dashboardView').classList.remove('hidden');
-        isExamActive = true; // Aktifkan status ujian & pengaman
-        statusDiv.textContent = "";
-    }, 500);
-}
-
-// ==========================================
-// 3. SISTEM PENGAMAN ANTI-CURANG (DIPERBAIKI)
-// ==========================================
-function triggerViolation() {
-    if (!isExamActive) return;
-    
-    let now = new Date().getTime();
-    if (now - lastBlurTime < 1000) return;
-    lastBlurTime = now;
-
-    violationCount++;
-    
-    // Update teks jumlah pelanggaran jika elemennya ada
-    let warnCountEl = document.getElementById('warnCount');
-    let modalWarnEl = document.getElementById('modalWarnCount');
-    if (warnCountEl) warnCountEl.textContent = violationCount;
-    if (modalWarnEl) modalWarnEl.textContent = violationCount;
-
-    if (violationCount <= 2) {
-        let warningModal = document.getElementById('warningModal');
-        if (warningModal) warningModal.classList.remove('hidden');
-    } else {
-        let warningModal = document.getElementById('warningModal');
-        let lockedModal = document.getElementById('lockedModal');
-        if (warningModal) warningModal.classList.add('hidden');
-        if (lockedModal) lockedModal.classList.remove('hidden');
-        isExamActive = false;
-    }
-}
-
-// Event blur yang aman dari salah deteksi iframe/klik jawaban
-window.addEventListener('blur', function() {
-    setTimeout(() => {
-        // Jika fokus pindah ke iframe soal, abaikan (bukan curang)
-        if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
-            return;
+            if (violationCount <= 2) {
+                let warningModal = document.getElementById('warningModal');
+                if (warningModal) warningModal.classList.remove('hidden');
+            } else {
+                let warningModal = document.getElementById('warningModal');
+                let lockedModal = document.getElementById('lockedModal');
+                if (warningModal) warningModal.classList.add('hidden');
+                if (lockedModal) lockedModal.classList.remove('hidden');
+                isExamActive = false;
+            }
         }
-        triggerViolation();
-    }, 200);
-});
 
-// Event visibilitas tab (mendeteksi pindah tab browser / minimize)
-document.addEventListener('visibilitychange', function() {
-    if (document.hidden) {
-        triggerViolation();
-    }
-});
+        window.addEventListener('blur', function() {
+            setTimeout(() => {
+                if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
+                    return;
+                }
+                triggerViolation();
+            }, 200);
+        });
 
-function closeWarningModal() {
-    let warningModal = document.getElementById('warningModal');
-    if (warningModal) warningModal.classList.add('hidden');
-}
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                triggerViolation();
+            }
+        });
+
+        function closeWarningModal() {
+            let warningModal = document.getElementById('warningModal');
+            if (warningModal) warningModal.classList.add('hidden');
+        }
 
         // -------- Pengaturan dan monitoring respons Google Form --------
         let responseMappings = [];
@@ -894,7 +688,6 @@ function closeWarningModal() {
             responseCall('adminInspectResponseSpreadsheet',[adminSessionKey,id,sheet,row],data=>{
                 responseHeaders=data.headers||[];
                 const opts=responseHeaders.map((h,i)=>h?`<option value="${i}">${String.fromCharCode(65+i)} — ${escapeHtml(h)}</option>`:'').join('');
-                // Dropdown NIS khusus kandidat header NIS/No. Induk Siswa; kolom soal tidak ditampilkan.
                 const normHeader=h=>String(h||'').toLowerCase().replace(/[^a-z0-9]/g,'');
                 const nisCandidates=responseHeaders.map((h,i)=>({h,i,n:normHeader(h)})).filter(x=>x.h && (x.n==='nis' || x.n==='nomorinduksiswa' || x.n==='noinduksiswa' || x.n==='nomorinduk' || x.n==='noinduk' || x.n.includes('nis')));
                 const nisOpts=nisCandidates.map(x=>`<option value="${x.i}">${String.fromCharCode(65+x.i)} — ${escapeHtml(x.h)}</option>`).join('');
@@ -951,7 +744,6 @@ function closeWarningModal() {
             sel.innerHTML='<option value="">Pilih mata pelajaran</option>'+subjects.map(s=>`<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
         }
         function escapeHtml(value){return String(value==null?'':value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-        // Menyimpan hasil monitoring terakhir agar tombol unduh mengikuti filter yang tampil.
         let lastMonitoringData = null;
 
         function downloadMonitoringCSV(){
@@ -975,7 +767,6 @@ function closeWarningModal() {
                 r.submitted?'SUDAH MENGIRIM':'BELUM MENGIRIM',
                 r.submittedAt||'',r.source||''
             ]));
-            // UTF-8 BOM agar karakter Indonesia terbaca benar di Microsoft Excel.
             const csv='\uFEFF'+lines.map(row=>row.map(quote).join(';')).join('\r\n');
             const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
             const url=URL.createObjectURL(blob);
@@ -989,17 +780,8 @@ function closeWarningModal() {
         function runResponseMonitoring(){
             const filter={className:document.getElementById('monitorClass').value,subject:document.getElementById('monitorSubject').value};
             if(!filter.subject){showAdminMessage('Pilih mata pelajaran untuk monitoring.',false);return;}
-            // Kirim hanya siswa pada kelas yang sedang dipilih agar URL JSONP tidak terlalu panjang.
-            const selectedClass=String(filter.className||'').trim();
-            const roster=studentDatabase
-                .filter(s=>String(s.class||'').trim()===selectedClass)
-                .map(s=>({nis:String(s.nis),name:String(s.name),class:String(s.class)}));
-            if(!roster.length){
-                showAdminMessage('Data siswa untuk kelas '+selectedClass+' tidak ditemukan. Periksa data kelas pada database siswa.',false);
-                return;
-            }
-            document.getElementById('monitorRows').innerHTML='<tr><td colspan="7" class="p-4">Mengambil data respons...</td></tr>';
-            responseCall('adminGetMonitoringResults',[adminSessionKey,filter,roster],data=>{
+            document.getElementById('monitorRows').innerHTML='<tr><td colspan="7" class="p-4">Mengambil data siswa dan respons dari database pusat...</td></tr>';
+            responseCall('adminGetMonitoringResults',[adminSessionKey,filter],data=>{
                 lastMonitoringData=data;
                 const downloadBtn=document.getElementById('downloadMonitorBtn');
                 if(downloadBtn) downloadBtn.disabled=!(data && Array.isArray(data.rows) && data.rows.length);
@@ -1009,12 +791,11 @@ function closeWarningModal() {
                 data.rows.forEach((r,i)=>{
                     const tr=document.createElement('tr');tr.className='border-t hover:bg-gray-50';
                     const vals=[i+1,r.nis,r.name,r.score==null?'-':r.score,r.submitted?'SUDAH MENGIRIM':'BELUM MENGIRIM',r.submittedAt||'-',r.source||'-'];
-                    vals.forEach((v,j)=>{const td=document.createElement('td');td.className='p-3 whitespace-nowrap';td.textContent=v;if(j===3)td.className+=' font-bold '+(r.submitted?'text-green-700':'text-amber-700');tr.appendChild(td);});body.appendChild(tr);
+                    vals.forEach((v,j)=>{const td=document.createElement('td');td.className='p-3 whitespace-nowrap';td.textContent=v;if(j===4)td.className+=' font-bold '+(r.submitted?'text-green-700':'text-amber-700');tr.appendChild(td);});body.appendChild(tr);
                 });
                 showAdminMessage(`Monitoring ${data.subject} kelas ${data.className} berhasil diperbarui.`);
             });
         }
-
     </script>
 </body>
 </html>
