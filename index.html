@@ -268,7 +268,7 @@
         // CLOUDFLARE -> GOOGLE APPS SCRIPT JSONP BRIDGE
         // Membuat google.script.run kompatibel melalui URL Web App /exec.
         // ================================================================
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwrXxzYdMmTzesFTJ4bKyyxbJD7_C3ZJ8g6OpCAedwtWoAlaw78ak6LN9wfYNS33SqE/exec';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyDfPGZCKg3yodZRDxvDcyw6KE1Sw1X76WwRYNXuDlH0CHMaM7kWH5uYmNcR6garsvk/exec';
         function portalJsonp(method, args, success, failure) {
             const callbackName = 'portalCb_' + Date.now() + '_' + Math.floor(Math.random()*1000000);
             const script = document.createElement('script');
